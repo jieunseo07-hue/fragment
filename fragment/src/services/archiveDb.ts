@@ -70,7 +70,9 @@ function runTransaction<T>(
 }
 
 function sortByCreatedDesc(items: FragmentItem[]): FragmentItem[] {
-  return [...items].sort(
+    return items.map((item) => item.imageData?.startsWith('/src/assets/images/')
+    ? { ...item, imageData: import.meta.env.BASE_URL + item.imageData.slice(1) }
+    : item).sort(
     (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
   );
 }
