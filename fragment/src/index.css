@@ -1,0 +1,196 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --color-ivory: #F5F3EE;
+    --color-stone: #E3DFD6;
+    --color-charcoal: #242424;
+    --color-sage: #A8B09C;
+    --color-brick: #A34B3E;
+    --font-editorial: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    letter-spacing: -0.01em;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--color-ivory);
+    color: var(--color-charcoal);
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  select:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+.font-mono-index {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Editorial Motion Keyframes (Compositor-only transform & opacity) */
+@keyframes editorialPageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalBackdropEnter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalBackdropExit {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes modalPanelEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes modalPanelExit {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(8px) scale(0.99);
+  }
+}
+
+@keyframes toastSlideEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bookmarkPulse {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.22);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-page-enter {
+  animation: editorialPageEnter 240ms var(--ease-editorial) both;
+}
+
+.animate-modal-backdrop-enter {
+  animation: modalBackdropEnter 180ms ease-out both;
+}
+
+.animate-modal-backdrop-exit {
+  animation: modalBackdropExit 160ms ease-in both;
+}
+
+.animate-modal-panel-enter {
+  animation: modalPanelEnter 240ms var(--ease-editorial) both;
+}
+
+.animate-modal-panel-exit {
+  animation: modalPanelExit 160ms ease-in both;
+}
+
+.animate-toast-enter {
+  animation: toastSlideEnter 200ms var(--ease-editorial) both;
+}
+
+.animate-bookmark-pop {
+  animation: bookmarkPulse 280ms var(--ease-editorial);
+}
+
+.press-feedback {
+  transition-timing-function: var(--ease-editorial);
+}
+
+.press-feedback:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+/* Minimal architectural scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D5D0C5;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #3A3834;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .press-feedback:active:not(:disabled) {
+    transform: none !important;
+  }
+}
